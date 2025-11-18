@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thiệp Chúc Mừng 19/11</title>
+<style>
+body {
+  margin:0; padding:0; overflow:hidden;
+  height:100vh; display:flex; justify-content:center; align-items:center;
+  background: linear-gradient(135deg,#ffe0f0,#d0f0ff);
+  font-family: 'Segoe UI', sans-serif;
+}
+#giftBox {
+  width:120px; height:120px;
+  background: linear-gradient(135deg,#ffd6e0,#cdeffd);
+  border-radius:12px; display:flex; justify-content:center; align-items:center;
+  cursor:pointer; position:relative; box-shadow:0 8px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+}
+#giftBox:hover { transform: scale(1.1);}
+.ribbon {
+  position:absolute; width:140%; height:10px; background:#fff1c9; top:50%; left:-20%;
+  transform: rotate(45deg);
+  border-radius:5px;
+}
+#card {
+  position:absolute; width:400px; max-width:90vw; padding:25px 30px;
+  background: rgba(255,255,255,0.9); border-radius:18px; text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1); opacity:0; pointer-events:none;
+  transform: scale(0.7);
+  transition: opacity 0.5s, transform 0.5s;
+  z-index:10;
+}
+h1 { font-size:28px; margin-bottom:10px;}
+p {font-size:18px; max-width:400px; margin:auto;}
+.sticker, .heart, .star {
+  position:absolute; pointer-events:none; user-select:none;
+}
+/* Heart */
+.heart {
+  width:20px; height:20px; background:#ffd6e0; transform:rotate(45deg); opacity:0.8;
+}
+.heart:before, .heart:after {
+  content:""; position:absolute; width:20px; height:20px; background:#ffd6e0; border-radius:50%;
+}
+.heart:before {top:-10px; left:0;}
+.heart:after {left:-10px; top:0;}
+@keyframes floatHeart {0%{transform:translateY(0) rotate(45deg) scale(0.5);opacity:0;}30%{opacity:0.9;}100%{transform:translateY(-600px) rotate(405deg) scale(1);opacity:0;}}
+/* Star */
+.star { width:6px;height:6px;background:#fff1c9;border-radius:50%; opacity:0.9;}
+@keyframes floatStar {0%{transform:translateY(0) scale(0.5);}50%{transform:translateY(-80px) scale(1);}100%{transform:translateY(0) scale(0.5);}}
+/* Sticker images */
+.sticker { width:35px;height:35px;}
+</style>
+</head>
+<body>
+<div id="giftBox">
+  🎁
+  <div class="ribbon"></div>
+</div>
+
+<div id="card">
+  <h1>💙 Chúc mừng Ngày Quốc tế Nam giới 19/11 💙</h1>
+  <p>Gửi các bạn nam lớp A5K25 thân mến, chúc các bạn luôn mạnh khỏe, hạnh phúc và thành công trên con đường học tập cũng như sự nghiệp sau này nhé🌟</p>
+</div>
+
+<script>
+const gift = document.getElementById('giftBox');
+const card = document.getElementById('card');
+const stickers = [
+  'https://twemoji.maxcdn.com/v/latest/72x72/1f60a.png',
+  'https://twemoji.maxcdn.com/v/latest/72x72/2764.png',
+  'https://twemoji.maxcdn.com/v/latest/72x72/1f31f.png',
+  'https://twemoji.maxcdn.com/v/latest/72x72/1f389.png',
+  'https://twemoji.maxcdn.com/v/latest/72x72/1f44d.png'
+];
+
+// Khi click hộp quà → hiện thiệp + hiệu ứng
+gift.addEventListener('click', ()=>{
+  gift.style.display='none';
+  card.style.opacity='1';
+  card.style.transform='scale(1)';
+
+  // tạo heart
+  function createHeart(){
+    const h = document.createElement('div'); h.className='heart';
+    h.style.left=Math.random()*window.innerWidth+'px';
+    h.style.top=window.innerHeight+'px';
+    h.style.animation=`floatHeart ${3+Math.random()*2}s linear forwards`;
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  }
+  setInterval(createHeart,300);
+
+  // tạo star
+  function createStar(){
+    const s = document.createElement('div'); s.className='star';
+    s.style.left=Math.random()*window.innerWidth+'px';
+    s.style.top=Math.random()*window.innerHeight+'px';
+    s.style.animation=`floatStar ${2+Math.random()*2}s linear infinite`;
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),5000);
+  }
+  for(let i=0;i<20;i++) createStar();
+  setInterval(createStar,700);
+
+  // tạo sticker
+  function createSticker(){
+    const s = document.createElement('img'); s.className='sticker';
+    s.src=stickers[Math.floor(Math.random()*stickers.length)];
+    s.style.left=Math.random()*window.innerWidth+'px';
+    s.style.top=window.innerHeight+'px';
+    s.style.animation=`floatHeart ${3+Math.random()*2}s linear forwards`;
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),5000);
+  }
+  setInterval(createSticker,500);
+});
+</script>
+</body>
+</html>
